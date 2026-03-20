@@ -7,7 +7,6 @@ import java.util.Scanner;
 
 import model.entities.CarRental;
 import model.entities.Vehicle;
-import model.services.BrazilTaxService;
 import model.services.RentalService;
 
 public class Program {
@@ -26,15 +25,22 @@ public class Program {
 	LocalDateTime start = LocalDateTime.parse(sc.nextLine(), fmt);
 	System.out.println("Retorno (dd/MM/yyyy hh:mm): ");
 	LocalDateTime finish = LocalDateTime.parse(sc.nextLine(), fmt);
-	
-	CarRental cr = new CarRental(start, finish, new Vehicle(carModel));
-	
 	System.out.println("Entre com o preço por hora: ");
 	double pricePerHour = sc.nextDouble();
 	System.out.println("Entre com o preço por dia: ");
 	double pricePerDay = sc.nextDouble();
+	System.out.println("Qual o país (BR/USA): ");
+	String country = sc.next().toUpperCase();
+
+	while (!country.equals("BR") && !country.equals("USA")) {
+		System.out.println("País não encontrado");
+		System.out.println("Qual o país (BR/USA): ");
+		country = sc.next().toUpperCase();
+	}
 	
-	RentalService rentalService = new RentalService(pricePerDay, pricePerHour, new BrazilTaxService());
+	CarRental cr = new CarRental(start, finish, new Vehicle(carModel), country);
+	
+	RentalService rentalService = new RentalService(pricePerDay, pricePerHour, country);
 	
 	rentalService.processInvoice(cr);
 	System.out.println("FATURA: ");

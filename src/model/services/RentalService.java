@@ -9,13 +9,13 @@ public class RentalService {
 	
 	private Double pricePerDay;
 	private Double pricePerHour;
-	
-	private BrazilTaxService taxService;
+	String country;
+	private TaxService taxService;
 
-	public RentalService(Double pricePerDay, Double pricePerHour, BrazilTaxService taxService) {
+	public RentalService(Double pricePerDay, Double pricePerHour, String country) {
 		this.pricePerDay = pricePerDay;
 		this.pricePerHour = pricePerHour;
-		this.taxService = taxService;
+		this.country= country;
 	}
 	
 	public void processInvoice(CarRental carRental) {
@@ -29,6 +29,13 @@ public class RentalService {
 		}
 		else {
 			basicPayment = pricePerDay * days;
+		}
+		
+		if(carRental.getCountry().equals("BR")) {
+			taxService = new BrazilTaxService();
+		}
+		else {
+			taxService = new UsaTaxService();
 		}
 		
 		double tax = taxService.tax(basicPayment);

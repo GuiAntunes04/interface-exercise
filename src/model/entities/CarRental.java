@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 public class CarRental {
 	private LocalDateTime start;
 	private LocalDateTime finish;
+	private String country;
 	private Vehicle vehicle;
 	private Invoice invoice;
 	
@@ -12,12 +13,11 @@ public class CarRental {
 		
 	}
 	
-	public CarRental(LocalDateTime start, LocalDateTime finish, Vehicle vehicle) {
-		super();
+	public CarRental(LocalDateTime start, LocalDateTime finish, Vehicle vehicle, String country) {
 		this.start = start;
 		this.finish = finish;
 		this.vehicle = vehicle;
-		
+		this.country = country;
 		
 	}
 
@@ -51,6 +51,14 @@ public class CarRental {
 
 	public void setInvoice(Invoice invoice) {
 		this.invoice = invoice;
+	}
+	
+	public void setCountry(String country) {
+		this.country = country;
+	}
+	
+	public String getCountry() {
+		return country;
 	}
 
 }
